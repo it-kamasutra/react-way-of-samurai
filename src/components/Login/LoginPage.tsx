@@ -16,9 +16,8 @@ const LoginForm: React.FC<InjectedFormProps<LoginFormValuesType, LoginFormOwnPro
     = ({handleSubmit, error, captchaUrl}) => {
     return (
         <form onSubmit={handleSubmit}>
-            {createField<LoginFormValuesTypeKeys>('Email', 'email', [required], Input)}
+            {createField<LoginFormValuesTypeKeys>('Login (from your APIHub card)', 'login', [required], Input)}
             {createField<LoginFormValuesTypeKeys>('Password', 'password', [required], Input, {type: 'password'})}
-            {createField<LoginFormValuesTypeKeys>(undefined, 'rememberMe', [], Input, {type: 'checkbox'}, 'remember me')}
 
             {captchaUrl && <img src={captchaUrl}/>}
             {captchaUrl && createField<LoginFormValuesTypeKeys>('Symbols from image', 'captcha', [required], Input, {})}
@@ -39,9 +38,8 @@ const LoginReduxForm = reduxForm<LoginFormValuesType, LoginFormOwnProps>({form: 
 
 export type LoginFormValuesType = {
     captcha: string
-    rememberMe: boolean
     password: string
-    email: string
+    login: string
 }
 type LoginFormValuesTypeKeys = GetStringKeys<LoginFormValuesType>
 
@@ -51,7 +49,7 @@ export const LoginPage: React.FC = () => {
     const dispatch = useDispatch()
 
     const onSubmit = (formData: LoginFormValuesType) => {
-        dispatch(login(formData.email, formData.password, formData.rememberMe, formData.captcha))
+        dispatch(login(formData.login, formData.password, formData.captcha))
     }
 
     if (isAuth) {

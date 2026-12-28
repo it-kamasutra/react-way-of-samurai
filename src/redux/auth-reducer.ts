@@ -1,6 +1,7 @@
 import {ResultCodeForCapcthaEnum, ResultCodesEnum} from "../api/api";
 import {stopSubmit} from "redux-form";
 import {authAPI} from '../api/auth-api';
+import {accessToken} from '../api/tokens';
 import {securityAPI} from '../api/security-api';
 import {BaseThunkType, InferActionsTypes} from './redux-store';
 import {Action} from 'redux';
@@ -11,7 +12,8 @@ let initialState = {
     email: null as string | null,
     login: null as string | null,
     isAuth: false,
-    captchaUrl: null as string | null// if null, then captcha is not required
+    captchaUrl: null as string | null, // if null, then captcha is not required
+    captchaId: null as string | null // sent back with the captcha symbols
 };
 
 const authReducer = (state = initialState, action: ActionsType): InitialStateType => {
@@ -31,26 +33,36 @@ export const actions = {
     setAuthUserData: (userId: number | null, email: string | null, login: string | null, isAuth: boolean) => ({
         type: 'SN/auth/SET_USER_DATA', payload: {userId, email, login, isAuth}
     } as const),
-    getCaptchaUrlSuccess: (captchaUrl: string) => ({
-        type: 'SN/auth/GET_CAPTCHA_URL_SUCCESS', payload: {captchaUrl}
+    getCaptchaUrlSuccess: (captchaUrl: string | null, captchaId: string | null) => ({
+        type: 'SN/auth/GET_CAPTCHA_URL_SUCCESS', payload: {captchaUrl, captchaId}
     } as const)
 }
 
 export const getAuthUserData = (): ThunkType => async (dispatch) => {
-    let meData = await authAPI.me()
-    if (meData.resultCode === ResultCodesEnum.Success) {
-        let {id, login, email} = meData.data;
-        dispatch(actions.setAuthUserData(id, email, login, true))
+    try {
+        let meData = await authAPI.me()
+        if (meData.resultCode === ResultCodesEnum.Success) {
+            let {id, login, email} = meData.data;
+            dispatch(actions.setAuthUserData(id, email, login, true))
+        }
+    } catch (e) {
+        // 401: the stored token expired (it lives 3 days) — drop it and start as anonymous
+        // instead of hanging on the preloader
+        accessToken.clear()
+        dispatch(actions.setAuthUserData(null, null, null, false))
     }
 }
 
-export const login = (email: string, password: string, rememberMe: boolean, captcha: string): ThunkType => async (dispatch) => {
-    let data = await authAPI.login(email, password, rememberMe, captcha);
+export const login = (login: string, password: string, captcha: string): ThunkType => async (dispatch, getState) => {
+    const {captchaId, captchaUrl} = getState().auth
+    let data = await authAPI.login(login, password, captcha, captchaId);
     if (data.resultCode === ResultCodesEnum.Success) {
         // success, get auth data
+        dispatch(actions.getCaptchaUrlSuccess(null, null))
         dispatch(getAuthUserData())
     } else {
-        if (data.resultCode === ResultCodeForCapcthaEnum.CaptchaIsRequired) {
+        // a captcha is checked once: after a failed attempt it needs a new one
+        if (data.resultCode === ResultCodeForCapcthaEnum.CaptchaIsRequired || captchaUrl) {
             dispatch(getCaptchaUrl());
         }
 
@@ -61,16 +73,12 @@ export const login = (email: string, password: string, rememberMe: boolean, capt
 
 export const getCaptchaUrl = (): ThunkType => async (dispatch) => {
     const data = await securityAPI.getCaptchaUrl()
-    const captchaUrl = data.url
-    dispatch(actions.getCaptchaUrlSuccess(captchaUrl))
+    dispatch(actions.getCaptchaUrlSuccess(data.url, data.captchaId))
 }
 
 export const logout = (): ThunkType => async (dispatch: any) => {
-    let response = await authAPI.logout()
-
-    if (response.data.resultCode === 0) {
-        dispatch(actions.setAuthUserData(null, null, null, false))
-    }
+    authAPI.logout()
+    dispatch(actions.setAuthUserData(null, null, null, false))
 }
 
 export default authReducer;
