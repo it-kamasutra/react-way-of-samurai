@@ -14,7 +14,7 @@
 importScripts("https://storage.googleapis.com/workbox-cdn/releases/4.3.1/workbox-sw.js");
 
 importScripts(
-  "/react-way-of-samurai/precache-manifest.fc3419c0352fba721e103c5b898fa2a2.js"
+  "/react-way-of-samurai/precache-manifest.a72c6cbfbc11973fdf2374bd8b3cdc41.js"
 );
 
 self.addEventListener('message', (event) => {

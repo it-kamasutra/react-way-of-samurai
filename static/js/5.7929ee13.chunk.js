@@ -1,0 +1,2 @@
+(this["webpackJsonpreact-way-of-samurai"]=this["webpackJsonpreact-way-of-samurai"]||[]).push([[5],{431:function(a,e,t){"use strict";t.r(e);var n=t(0),l=t.n(n);e.default=function(){return l.a.createElement("div",null,l.a.createElement("h2",null,"Chat"),l.a.createElement("p",null,"The chat is not available in the new Social Network API."))}}}]);
+//# sourceMappingURL=5.7929ee13.chunk.js.map
