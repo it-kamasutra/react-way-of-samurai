@@ -2,16 +2,19 @@ import axios from "axios";
 import {UserType} from '../types/types';
 import {accessToken} from './tokens';
 
+// API key of your APIHub card — only for local development (.env.development.local, see .env.example).
+// The deployed site is recognised by its domain set in the card and must not send the key.
+const apiKey = process.env.REACT_APP_API_KEY
+
 export const instance = axios.create({
-    baseURL: 'https://social-network.it-incubator.app/api/1.0/',
-    headers: {
-        // the key of your Social Network API card in APIHub, see .env.example
-        "API-KEY": process.env.REACT_APP_API_KEY || ''
-    }
+    baseURL: 'https://social-network.it-incubator.app/api/1.0/'
 });
 
 // no cookies any more: every request carries the access token
 instance.interceptors.request.use(config => {
+    if (apiKey) {
+        config.headers['API-KEY'] = apiKey
+    }
     const token = accessToken.get()
     if (token) {
         config.headers['Authorization'] = `Bearer ${token}`
