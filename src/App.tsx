@@ -1,7 +1,7 @@
 import React, {Component} from 'react'
 import './App.css'
 import 'antd/dist/antd.css'
-import {BrowserRouter, Link, Redirect, Route, Switch, withRouter} from 'react-router-dom'
+import {HashRouter, Link, Redirect, Route, Switch, withRouter} from 'react-router-dom'
 import {LoginPage} from './components/Login/LoginPage'
 import {connect, Provider} from 'react-redux'
 import {compose} from 'redux'
@@ -159,12 +159,14 @@ let AppContainer = compose<React.ComponentType>(
     withRouter,
     connect(mapStateToProps, {initializeApp}))(App)
 
+// HashRouter: GitHub Pages serves the app from /react-way-of-samurai/ and has no fallback to
+// index.html, so routes live after # (…/react-way-of-samurai/#/developers)
 const SamuraiJSApp: React.FC = () => {
-    return <BrowserRouter>
+    return <HashRouter>
         <Provider store={store}>
             <AppContainer/>
         </Provider>
-    </BrowserRouter>
+    </HashRouter>
 }
 
 export default SamuraiJSApp
