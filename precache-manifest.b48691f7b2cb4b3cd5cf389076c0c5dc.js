@@ -1,6 +1,6 @@
 self.__precacheManifest = (self.__precacheManifest || []).concat([
   {
-    "revision": "36f97bae82bdff8ab5440702f3cbe771",
+    "revision": "536f018f01d718fb3d4c6d5129d1a83e",
     "url": "/react-way-of-samurai/index.html"
   },
   {
@@ -16,7 +16,7 @@ self.__precacheManifest = (self.__precacheManifest || []).concat([
     "url": "/react-way-of-samurai/static/css/4.56fe1bf8.chunk.css"
   },
   {
-    "revision": "f74642fa57041d95689a",
+    "revision": "c69e3a956472efc5a555",
     "url": "/react-way-of-samurai/static/css/main.82da48ea.chunk.css"
   },
   {
@@ -40,8 +40,8 @@ self.__precacheManifest = (self.__precacheManifest || []).concat([
     "url": "/react-way-of-samurai/static/js/5.7929ee13.chunk.js"
   },
   {
-    "revision": "f74642fa57041d95689a",
-    "url": "/react-way-of-samurai/static/js/main.baba87b2.chunk.js"
+    "revision": "c69e3a956472efc5a555",
+    "url": "/react-way-of-samurai/static/js/main.83c581f6.chunk.js"
   },
   {
     "revision": "60a37ae6ec125578d4e7",
