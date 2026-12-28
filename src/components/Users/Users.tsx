@@ -2,7 +2,7 @@ import React, {FC, useEffect} from 'react'
 import Paginator from '../common/Paginator/Paginator'
 import User from './User'
 import {UsersSearchForm} from './UsersSearchForm'
-import {FilterType, requestUsers} from '../../redux/users-reducer'
+import {FilterType, follow as followThunk, requestUsers, unfollow as unfollowThunk} from '../../redux/users-reducer'
 import {useDispatch, useSelector} from 'react-redux'
 import {
     getCurrentPage,
@@ -77,10 +77,10 @@ export const Users: FC<PropsType> = (props) => {
         dispatch(requestUsers(1, pageSize, filter))
     }
     const follow = (userId: number) => {
-        dispatch(follow(userId));
+        dispatch(followThunk(userId));
     }
     const unfollow = (userId: number) => {
-        dispatch(unfollow(userId));
+        dispatch(unfollowThunk(userId));
     }
 
     return <div>
